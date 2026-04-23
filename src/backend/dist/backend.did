@@ -1,0 +1,99 @@
+type TeamStanding = 
+ record {
+   losses: nat;
+   matches: nat;
+   noResult: nat;
+   nrr: text;
+   points: nat;
+   rank: nat;
+   recentForm: vec text;
+   teamName: text;
+   teamShortName: text;
+   wins: nat;
+ };
+type Prediction = 
+ record {
+   expertPicks: vec ExpertPick;
+   id: text;
+   keyFactors: vec text;
+   matchId: text;
+   predictedWinner: text;
+   winProbability: nat;
+ };
+type PlayerCapStat = 
+ record {
+   imageUrl: text;
+   matches: nat;
+   playerName: text;
+   rank: nat;
+   stat: nat;
+   teamName: text;
+   teamShortName: text;
+ };
+type MatchStatus = 
+ variant {
+   completed;
+   live;
+   scheduled;
+ };
+type Match = 
+ record {
+   date: text;
+   id: text;
+   innings: vec InningsSummary;
+   result: opt text;
+   status: MatchStatus;
+   team1: text;
+   team2: text;
+   time: text;
+   venue: text;
+ };
+type InningsSummary = 
+ record {
+   overs: text;
+   runs: nat;
+   teamName: text;
+   wickets: nat;
+ };
+type ExpertPick = 
+ record {
+   expertName: text;
+   pickedTeam: text;
+   reasoning: text;
+ };
+type EngagementMetrics = 
+ record {
+   shares: nat;
+   views: nat;
+ };
+type Commentary = 
+ record {
+   ballNumber: text;
+   isWicket: bool;
+   matchId: text;
+   runs: nat;
+   "text": text;
+   wicketInfo: opt text;
+ };
+type Article = 
+ record {
+   author: text;
+   body: text;
+   category: text;
+   engagement: EngagementMetrics;
+   id: text;
+   imageUrl: text;
+   publishDate: int;
+   title: text;
+ };
+service : {
+  getArticle: (id: text) -> (opt Article) query;
+  getArticles: (category: opt text) -> (vec Article) query;
+  getCommentary: (matchId: text) -> (vec Commentary) query;
+  getMatch: (id: text) -> (opt Match) query;
+  getMatches: (status: opt text) -> (vec Match) query;
+  getOrangeCap: () -> (vec PlayerCapStat) query;
+  getPointsTable: () -> (vec TeamStanding) query;
+  getPredictions: (matchId: opt text) -> (vec Prediction) query;
+  getPurpleCap: () -> (vec PlayerCapStat) query;
+}

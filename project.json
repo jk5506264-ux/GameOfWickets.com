@@ -1,0 +1,28 @@
+{
+  "overview": "A world-class IPL and cricket news portal inspired by Cricbuzz and ESPN Cricinfo. Delivers live scores, match tracking, trending news, fantasy tips, and win predictions — all wrapped in a premium dark luxury design with glassmorphism cards and smooth animations.",
+  "features": [
+    "Live match scores with ball-by-ball commentary",
+    "IPL standings and points table",
+    "Trending cricket news feed with article detail pages",
+    "Fantasy cricket tips and Dream11 recommendations",
+    "Match predictions with win probability charts",
+    "Interactive match schedule and results",
+    "Orange Cap and Purple Cap trackers",
+    "Mobile-first dark luxury design with glassmorphism cards",
+    "Smooth animations and premium micro-interactions",
+    "Realistic IPL 2024/2025 sample data throughout"
+  ],
+  "category": "sports-news",
+  "tags": [
+    "cricket",
+    "ipl",
+    "sports",
+    "news",
+    "live-scores",
+    "fantasy",
+    "predictions",
+    "dark-theme",
+    "mobile-first"
+  ],
+  "last_updated": "2026-04-23T06:33:23.337Z"
+}

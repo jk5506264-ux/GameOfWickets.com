@@ -1,0 +1,117 @@
+// Version: 1.0.0
+type Article__854647936 =
+  {
+    author : Text;
+    body : Text;
+    category : Text;
+    engagement : EngagementMetrics__805855325;
+    id : Text;
+    imageUrl : Text;
+    publishDate : Int;
+    title : Text
+  };
+type Commentary__74964033 =
+  {
+    ballNumber : Text;
+    isWicket : Bool;
+    matchId : Text;
+    runs : Nat;
+    text : Text;
+    wicketInfo : ?Text
+  };
+type EngagementMetrics__805855325 = {shares : Nat; views : Nat};
+type ExpertPick__334411198 =
+  {expertName : Text; pickedTeam : Text; reasoning : Text};
+type InningsSummary__304758097 =
+  {overs : Text; runs : Nat; teamName : Text; wickets : Nat};
+type MatchStatus__427144453 = {#completed; #live; #scheduled};
+type Match__66421370 =
+  {
+    date : Text;
+    id : Text;
+    innings : [InningsSummary__304758097];
+    result : ?Text;
+    status : MatchStatus__427144453;
+    team1 : Text;
+    team2 : Text;
+    time : Text;
+    venue : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type PlayerCapStat__736664930 =
+  {
+    imageUrl : Text;
+    matches : Nat;
+    playerName : Text;
+    rank : Nat;
+    stat : Nat;
+    teamName : Text;
+    teamShortName : Text
+  };
+type Prediction__10193994 =
+  {
+    expertPicks : [ExpertPick__334411198];
+    id : Text;
+    keyFactors : [Text];
+    matchId : Text;
+    predictedWinner : Text;
+    winProbability : Nat
+  };
+type TeamStanding__526090792 =
+  {
+    losses : Nat;
+    matches : Nat;
+    noResult : Nat;
+    nrr : Text;
+    points : Nat;
+    rank : Nat;
+    recentForm : [Text];
+    teamName : Text;
+    teamShortName : Text;
+    wins : Nat
+  };
+actor {
+  stable articles :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Article__854647936]];
+      var elementIndex : Nat__490723111
+    };
+  stable commentary :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Commentary__74964033]];
+      var elementIndex : Nat__490723111
+    };
+  stable matches :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Match__66421370]];
+      var elementIndex : Nat__490723111
+    };
+  stable orangeCap :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PlayerCapStat__736664930]];
+      var elementIndex : Nat__490723111
+    };
+  stable predictions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Prediction__10193994]];
+      var elementIndex : Nat__490723111
+    };
+  stable purpleCap :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PlayerCapStat__736664930]];
+      var elementIndex : Nat__490723111
+    };
+  stable standings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?TeamStanding__526090792]];
+      var elementIndex : Nat__490723111
+    }
+};

@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque";
+    --font-body: "DM Sans";
+    --font-mono: "Geist Mono";
+    --radius: 0.5rem;
+
+    --background: 0.12 0 0;
+    --foreground: 0.94 0 0;
+    --card: 0.16 0 0;
+    --card-foreground: 0.94 0 0;
+    --popover: 0.22 0 0;
+    --popover-foreground: 0.94 0 0;
+
+    --primary: 0.68 0.18 38;
+    --primary-foreground: 0.12 0 0;
+
+    --secondary: 0.45 0.12 305;
+    --secondary-foreground: 0.92 0 0;
+    --muted: 0.22 0 0;
+    --muted-foreground: 0.58 0 0;
+
+    --accent: 0.72 0.15 265;
+    --accent-foreground: 0.12 0 0;
+
+    --destructive: 0.62 0.19 22;
+    --destructive-foreground: 0.94 0 0;
+
+    --border: 0.26 0 0;
+    --input: 0.26 0 0;
+    --ring: 0.72 0.15 265;
+
+    --chart-1: 0.68 0.18 38;
+    --chart-2: 0.45 0.12 305;
+    --chart-3: 0.72 0.15 265;
+    --chart-4: 0.78 0.12 75;
+    --chart-5: 0.62 0.19 22;
+
+    --sidebar: 0.16 0 0;
+    --sidebar-foreground: 0.94 0 0;
+    --sidebar-primary: 0.68 0.18 38;
+    --sidebar-primary-foreground: 0.12 0 0;
+    --sidebar-accent: 0.22 0 0;
+    --sidebar-accent-foreground: 0.92 0 0;
+    --sidebar-border: 0.26 0 0;
+    --sidebar-ring: 0.72 0.15 265;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      oklch(0.68 0.18 38),
+      oklch(0.45 0.12 305)
+    );
+    --gradient-subtle: linear-gradient(
+      135deg,
+      oklch(0.22 0 0 / 0.4),
+      oklch(0.26 0 0 / 0.6)
+    );
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 0.12 0 0;
+    --foreground: 0.94 0 0;
+    --card: 0.16 0 0;
+    --card-foreground: 0.94 0 0;
+    --popover: 0.22 0 0;
+    --popover-foreground: 0.94 0 0;
+
+    --primary: 0.68 0.18 38;
+    --primary-foreground: 0.12 0 0;
+
+    --secondary: 0.45 0.12 305;
+    --secondary-foreground: 0.92 0 0;
+    --muted: 0.22 0 0;
+    --muted-foreground: 0.58 0 0;
+
+    --accent: 0.72 0.15 265;
+    --accent-foreground: 0.12 0 0;
+
+    --destructive: 0.62 0.19 22;
+    --destructive-foreground: 0.94 0 0;
+
+    --border: 0.26 0 0;
+    --input: 0.26 0 0;
+    --ring: 0.72 0.15 265;
+
+    --chart-1: 0.68 0.18 38;
+    --chart-2: 0.45 0.12 305;
+    --chart-3: 0.72 0.15 265;
+    --chart-4: 0.78 0.12 75;
+    --chart-5: 0.62 0.19 22;
+
+    --sidebar: 0.16 0 0;
+    --sidebar-foreground: 0.94 0 0;
+    --sidebar-primary: 0.68 0.18 38;
+    --sidebar-primary-foreground: 0.12 0 0;
+    --sidebar-accent: 0.22 0 0;
+    --sidebar-accent-foreground: 0.92 0 0;
+    --sidebar-border: 0.26 0 0;
+    --sidebar-ring: 0.72 0.15 265;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 900;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 700;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 700;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .glass {
+    background: oklch(var(--card) / 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid oklch(var(--border) / 0.2);
+  }
+
+  .glass-elevated {
+    background: oklch(var(--card) / 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid oklch(var(--border) / 0.3);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 20px 60px oklch(var(--background) / 0.8);
+  }
+
+  .shadow-accent {
+    box-shadow: 0 0 30px oklch(var(--accent) / 0.15);
+  }
+
+  .fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+
+  .slide-up {
+    animation: slide-up 0.4s ease-out;
+  }
+
+  .live-pulse {
+    animation: live-pulse 1.6s ease-in-out infinite;
+  }
+
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(0.68 0.18 38),
+      oklch(0.45 0.12 305)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-hover {
+    transition: var(--transition-smooth);
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 60px oklch(0.12 0 0 / 0.8), 0 0 20px
+      oklch(0.68 0.18 38 / 0.1);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(var(--border)) transparent;
+  }
+
+  .border-primary-glow {
+    border-color: oklch(var(--primary) / 0.5);
+    box-shadow: 0 0 12px oklch(var(--primary) / 0.2);
+  }
+
+  .nav-link-active {
+    color: oklch(var(--primary));
+    position: relative;
+  }
+  .nav-link-active::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: oklch(var(--primary));
+    border-radius: 2px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
